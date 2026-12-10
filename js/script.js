@@ -10,13 +10,23 @@ const books = [
         link: "https://malyshkarose.github.io/malyshka-stories/"
     },
     {
-        title: "Tainted Temptations",
-        description: "A tale of desire, secrets and dangerous attractions.",
+        title: "Inflamed Desires",
+        description: "A tale of passion, secrets and dangerous desires.",
         link: "#"
     },
     {
-        title: "Coming Soon",
-        description: "Another world is waiting to be discovered.",
+        title: "The Devil's Bride",
+        description: "A dark tale of love, obsession and forbidden promises.",
+        link: "#"
+    },
+    {
+        title: "The Price of His Revenge",
+        description: "Some debts are paid in secrets. Others in hearts.",
+        link: "#"
+    },
+    {
+        title: "The Art of Wanting Her",
+        description: "Some desires are too dangerous to resist.",
         link: "#"
     }
 ];

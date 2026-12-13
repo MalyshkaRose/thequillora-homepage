@@ -158,11 +158,9 @@ if (!container) {
             flightGroup.position.z = 0;
 
             flightGroup.rotation.z =
-                Math.sin(progress * Math.PI * 2) * 0.08;
+    Math.sin(progress * Math.PI * 2) * 0.03;
 
-            flightGroup.rotation.y =
-                Math.sin(progress * Math.PI * 2) * 0.12;
-
+flightGroup.rotation.y = Math.PI / 2;
             // Alternate between flap and glide
             animationTimer += delta;
 

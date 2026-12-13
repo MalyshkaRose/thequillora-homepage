@@ -11,6 +11,9 @@
 
     <link rel="stylesheet" href="css/style.css">
    </head>
+    <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 <body>
 
@@ -216,7 +219,7 @@
 
         <small>Where Chaos Meets Serenity.</small>
 
-        <p>© 2026 The Quillora. All Rights Reserved.</p>
+        <p>© <span id="year"></span> The Quillora. All Rights Reserved.</p>
 
     </footer>
 

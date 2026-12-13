@@ -41,21 +41,27 @@ if (!container) {
     mainLight.position.set(5, 8, 10);
     scene.add(mainLight);
 
-    const purpleLight = new THREE.PointLight(0x9b4dff, 5, 30);
+    const purpleLight = new THREE.PointLight(0x9b4dff, 4, 30);
     purpleLight.position.set(-4, 3, 5);
     scene.add(purpleLight);
 
     const loader = new GLTFLoader();
 
-    let dragon = null;
+    let flightGroup = null;
     let mixer = null;
+
+    let flapAction = null;
+    let glideAction = null;
+    let currentAction = null;
+
+    let animationTimer = 0;
 
     loader.load(
         new URL("../images/quillora-animated-dragon.glb", import.meta.url).href,
 
         (gltf) => {
 
-            dragon = gltf.scene;
+            const dragon = gltf.scene;
 
             const box = new THREE.Box3().setFromObject(dragon);
             const size = box.getSize(new THREE.Vector3());
@@ -63,20 +69,57 @@ if (!container) {
 
             const maxDimension = Math.max(size.x, size.y, size.z);
 
-            dragon.scale.setScalar(3 / maxDimension);
-            dragon.position.sub(center);
+            // Smaller dragon
+            dragon.scale.setScalar(1.4 / maxDimension);
 
-            scene.add(dragon);
+            dragon.position.set(
+                -center.x,
+                -center.y,
+                -center.z
+            );
 
-            if (gltf.animations.length) {
-                mixer = new THREE.AnimationMixer(dragon);
+            flightGroup = new THREE.Group();
+            flightGroup.add(dragon);
+            scene.add(flightGroup);
 
-                gltf.animations.forEach((clip) => {
-                    mixer.clipAction(clip).play();
-                });
+            // Animation setup
+            mixer = new THREE.AnimationMixer(dragon);
+
+            console.log(
+                "Available dragon animations:",
+                gltf.animations.map(clip => clip.name)
+            );
+
+            const findAnimation = (keyword) => {
+                return gltf.animations.find(clip =>
+                    clip.name.toLowerCase().includes(keyword.toLowerCase())
+                );
+            };
+
+            const flapClip = findAnimation("fly flap");
+            const glideClip = findAnimation("fly glide");
+
+            if (flapClip) {
+                flapAction = mixer.clipAction(flapClip);
             }
 
-            console.log("Quillora Guardian loaded successfully!");
+            if (glideClip) {
+                glideAction = mixer.clipAction(glideClip);
+            }
+
+            // Start with flying animation
+            if (flapAction) {
+                currentAction = flapAction;
+                flapAction.play();
+            } else if (glideAction) {
+                currentAction = glideAction;
+                glideAction.play();
+            } else if (gltf.animations.length) {
+                currentAction = mixer.clipAction(gltf.animations[0]);
+                currentAction.play();
+            }
+
+            console.log("Quillora animated dragon loaded!");
         },
 
         undefined,
@@ -99,20 +142,49 @@ if (!container) {
             mixer.update(delta);
         }
 
-        if (dragon) {
+        if (flightGroup) {
 
-            const progress = (time % 20) / 20;
+            // Smooth flight across the upper part of the page
+            const progress = (time % 24) / 24;
 
-            dragon.position.x = -7 + progress * 14;
+            const width = Math.min(5.5, window.innerWidth / 180);
 
-            dragon.position.y =
-                Math.sin(progress * Math.PI * 2) * 1.5;
+            flightGroup.position.x =
+                -width + progress * width * 2;
 
-            dragon.rotation.z =
+            flightGroup.position.y =
+                2.5 + Math.sin(progress * Math.PI * 2) * 0.55;
+
+            flightGroup.position.z = 0;
+
+            flightGroup.rotation.z =
+                Math.sin(progress * Math.PI * 2) * 0.08;
+
+            flightGroup.rotation.y =
                 Math.sin(progress * Math.PI * 2) * 0.12;
 
-            dragon.rotation.y =
-                Math.sin(progress * Math.PI * 2) * 0.15;
+            // Alternate between flap and glide
+            animationTimer += delta;
+
+            if (animationTimer > 5) {
+
+                animationTimer = 0;
+
+                if (flapAction && glideAction) {
+
+                    const nextAction =
+                        currentAction === flapAction
+                            ? glideAction
+                            : flapAction;
+
+                    nextAction.reset();
+                    nextAction.play();
+
+                    currentAction.crossFadeTo(nextAction, 1, false);
+
+                    currentAction = nextAction;
+                }
+            }
         }
 
         renderer.render(scene, camera);

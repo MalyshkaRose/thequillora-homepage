@@ -51,7 +51,7 @@ if (!container) {
     let mixer = null;
 
     loader.load(
-        new URL("../images/quillora-guardian.glb", import.meta.url).href,
+        new URL("../images/quillora-animated-dragon.glb", import.meta.url).href,
 
         (gltf) => {
 

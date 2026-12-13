@@ -1,1 +1,261 @@
-?variant="standard" title="Quillora Dragon SVG" id="62841"
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 700 520"
+     width="700" height="520">
+
+<defs>
+  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#edcaff"/>
+    <stop offset="50%" stop-color="#ad62f5"/>
+    <stop offset="100%" stop-color="#6225a8"/>
+  </linearGradient>
+
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="4" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+
+  <style>
+    .line {
+      fill:none;
+      stroke:url(#purple);
+      stroke-width:3;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .detail {
+      fill:none;
+      stroke:#d7aaff;
+      stroke-width:1.5;
+      stroke-linecap:round;
+      opacity:.8;
+    }
+
+    #front-wing {
+      transform-box:fill-box;
+      transform-origin:50% 85%;
+      animation:frontFlap 1.2s ease-in-out infinite alternate;
+    }
+
+    #back-wing {
+      transform-box:fill-box;
+      transform-origin:50% 85%;
+      animation:backFlap 1.2s ease-in-out infinite alternate;
+    }
+
+    #tail {
+      transform-box:fill-box;
+      transform-origin:90% 20%;
+      animation:tailMove 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes frontFlap {
+      from {transform:rotate(-5deg);}
+      to {transform:rotate(9deg);}
+    }
+
+    @keyframes backFlap {
+      from {transform:rotate(5deg);}
+      to {transform:rotate(-9deg);}
+    }
+
+    @keyframes tailMove {
+      from {transform:rotate(-3deg);}
+      to {transform:rotate(5deg);}
+    }
+  </style>
+</defs>
+
+<g id="dragon" filter="url(#glow)">
+
+  <!-- BACK WING -->
+  <g id="back-wing">
+    <path class="line"
+      d="M365 230
+      C330 160 270 90 205 62
+      C228 105 221 132 183 150
+      C224 150 245 173 242 202
+      C270 185 300 196 314 225
+      C330 210 350 216 365 230 Z"/>
+
+    <path class="detail"
+      d="M365 230 Q292 166 205 62
+      M314 225 Q284 182 183 150
+      M314 225 Q293 192 242 202"/>
+  </g>
+
+  <!-- FRONT WING -->
+  <g id="front-wing">
+    <path class="line"
+      d="M375 222
+      C405 135 465 76 545 55
+      C516 95 520 122 558 143
+      C518 143 496 165 498 195
+      C469 176 440 190 428 218
+      C408 205 390 210 375 222 Z"/>
+
+    <path class="detail"
+      d="M375 222 Q450 145 545 55
+      M428 218 Q463 174 558 143
+      M428 218 Q455 186 498 195"/>
+  </g>
+
+  <!-- TAIL -->
+  <g id="tail">
+    <path class="line"
+      d="M315 330
+      C260 380 220 433 150 420
+      C90 408 105 350 145 354
+      C170 357 173 385 152 391
+      C190 402 226 360 265 325"/>
+
+    <path class="detail"
+      d="M150 420 Q105 390 145 354
+      M150 420 Q192 425 225 385"/>
+
+    <path class="line"
+      d="M145 354 L119 335 L128 372 Z"/>
+  </g>
+
+  <!-- BODY -->
+  <g id="body">
+
+    <path class="line"
+      d="M285 265
+      C310 225 365 208 415 232
+      C448 249 454 291 425 319
+      C398 345 345 347 304 321
+      C278 304 270 285 285 265 Z"/>
+
+    <!-- Neck -->
+    <path class="line"
+      d="M397 252
+      C422 219 434 184 462 163
+      C480 151 497 158 500 174
+      C482 184 472 205 462 230
+      L438 275"/>
+
+    <!-- Head -->
+    <path class="line"
+      d="M457 170
+      C475 145 506 136 533 148
+      L561 165 L538 180
+      L515 177 L496 195
+      L470 188 Z"/>
+
+    <!-- Snout -->
+    <path class="line"
+      d="M525 153 Q565 142 585 161
+      Q570 181 540 176"/>
+
+    <!-- Eye -->
+    <path d="M525 157 Q535 150 543 157"
+      fill="none" stroke="#f0c8ff" stroke-width="3"/>
+
+    <circle cx="536" cy="156" r="2.5" fill="#ffffff"/>
+
+    <!-- Horns -->
+    <path class="line"
+      d="M485 151 Q474 119 450 107
+      Q468 139 467 157
+      M506 146 Q514 116 505 96
+      Q497 128 494 147"/>
+
+    <!-- Spiked mane -->
+    <path class="line"
+      d="M468 165 L450 145 L463 173
+      L435 155 L454 184
+      L425 176 L451 199
+      L430 210"/>
+
+    <!-- Body details -->
+    <path class="detail"
+      d="M300 277 Q350 250 420 265
+      M295 292 Q350 270 430 286
+      M310 310 Q360 296 413 307"/>
+
+  </g>
+
+  <!-- FOUR LEGS -->
+  <g id="legs">
+
+    <!-- Rear leg 1 -->
+    <path class="line"
+      d="M315 315 Q293 345 283 380
+      L292 399 L318 395
+      M283 380 L267 405 L292 410
+      M292 399 L306 411"/>
+
+    <!-- Rear leg 2 -->
+    <path class="line"
+      d="M350 321 Q345 354 333 382
+      L340 404 L366 399
+      M333 382 L319 408 L342 413
+      M340 404 L355 416"/>
+
+    <!-- Front leg 1 -->
+    <path class="line"
+      d="M423 285 Q440 312 434 344
+      L447 368 L470 365
+      M434 344 L425 370 L448 377"/>
+
+    <!-- Front leg 2 -->
+    <path class="line"
+      d="M399 298 Q408 330 402 355
+      L415 378 L440 374
+      M402 355 L392 380 L415 386"/>
+
+  </g>
+
+  <!-- MAGICAL QUILL -->
+  <g id="quill">
+
+    <path class="line"
+      d="M475 345
+      Q525 285 575 270
+      Q557 322 475 345 Z"/>
+
+    <path class="detail"
+      d="M475 345 Q523 302 575 270
+      M500 325 L520 305
+      M520 314 L543 292
+      M538 299 L557 281"/>
+
+    <path class="line"
+      d="M475 345 L555 265"/>
+
+    <!-- Crescent charm -->
+    <path d="M570 350
+      A14 14 0 1 0 590 366
+      A11 11 0 1 1 570 350"
+      fill="none" stroke="#e2b8ff" stroke-width="3"/>
+
+    <circle cx="580" cy="342" r="3" fill="#edcaff"/>
+
+  </g>
+
+  <!-- MAGICAL SPARKLES -->
+  <g id="sparkles" fill="#dcb4ff">
+
+    <path d="M175 275 L180 289 L194 294
+    L180 299 L175 313 L170 299
+    L156 294 L170 289 Z"/>
+
+    <path d="M590 220 L594 231 L605 235
+    L594 239 L590 250 L586 239
+    L575 235 L586 231 Z"/>
+
+    <path d="M340 115 L344 125 L354 129
+    L344 133 L340 143 L336 133
+    L326 129 L336 125 Z"/>
+
+    <circle cx="225" cy="320" r="3"/>
+    <circle cx="610" cy="310" r="3"/>
+
+  </g>
+
+</g>
+</svg>

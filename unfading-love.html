@@ -7,113 +7,388 @@
 
     <title>UnFading Love | CYRA RHYS</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            margin: 0;
             background: #100d14;
-            color: #f4edf5;
+            color: #eee5ef;
             font-family: Georgia, serif;
         }
 
-        .reading-header {
-            padding: 25px 7%;
-            border-bottom: 1px solid rgba(189,145,200,0.2);
+        /* HEADER */
+
+        .site-header {
+            padding: 22px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid rgba(189,145,200,0.2);
         }
 
-        .reading-header a {
+        .logo {
             color: #bd91c8;
+            font-size: 21px;
+            letter-spacing: 2px;
         }
 
-        .reading-container {
-            max-width: 850px;
-            margin: 70px auto;
-            padding: 50px;
-            background: #1b1422;
-            border: 1px solid rgba(189,145,200,0.2);
-            border-radius: 8px;
+        .site-header a {
+            color: #c9b5d0;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
         }
 
-        .book-title {
+        /* READING PROGRESS */
+
+        .reading-progress {
+            width: 100%;
+            height: 3px;
+            background: #29202e;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #bd91c8;
+        }
+
+        /* READER */
+
+        .reader {
+            max-width: 900px;
+            margin: 65px auto;
+            padding: 0 45px;
+        }
+
+        /* CHAPTER HEADER */
+
+        .chapter-header {
             text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .chapter-label {
             color: #bd91c8;
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
-
-        .author-name {
-            text-align: center;
-            color: #b8aabb;
             letter-spacing: 4px;
             font-size: 12px;
-            margin-bottom: 60px;
         }
 
-        .chapter-heading {
-            text-align: center;
-            font-size: 28px;
-            margin-bottom: 40px;
+        .chapter-number-reader {
+            color: #a995ad;
+            letter-spacing: 3px;
+            font-size: 13px;
+            margin-top: 35px;
         }
 
-        .chapter-content {
-            font-size: 18px;
-            line-height: 2;
+        .chapter-header h1 {
+            font-size: 38px;
+            font-weight: normal;
+            color: #f3eaf5;
+            margin: 15px 0;
+        }
+
+        .chapter-author,
+        .chapter-date {
+            color: #b8aabb;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        /* READER CONTROLS */
+
+        .reader-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 35px 0;
+            color: #b8aabb;
+            font-size: 13px;
+        }
+
+        .reader-controls button {
+            background: transparent;
+            border: 1px solid rgba(189,145,200,0.5);
+            color: #bd91c8;
+            padding: 7px 13px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .reader-controls button:hover {
+            background: #bd91c8;
+            color: #100d14;
+        }
+
+        /* STORY TEXT */
+
+        .story-text {
+            max-width: 760px;
+            margin: auto;
             color: #e2d7e5;
+            font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+            font-size: 19px;
+            line-height: 2.05;
+            text-align: justify;
         }
 
-        .reading-controls {
+        .story-text p {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            color: #d8b9e0;
+            font-style: italic;
+            padding: 20px 25px;
+            margin: 35px 0 10px;
+            border-left: 2px solid #bd91c8;
+            background: rgba(189,145,200,0.07);
+        }
+
+        .message-signature {
+            text-align: right;
+            color: #bd91c8;
+            font-style: italic;
+        }
+
+        /* CHAPTER NAVIGATION */
+
+        .chapter-navigation {
             display: flex;
             justify-content: space-between;
-            margin-top: 60px;
-            gap: 15px;
+            align-items: center;
+            margin-top: 65px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(189,145,200,0.2);
         }
 
-        .reading-controls button {
-            padding: 12px 25px;
-            border: 1px solid #bd91c8;
-            background: transparent;
+        .chapter-nav-button {
             color: #bd91c8;
-            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid rgba(189,145,200,0.5);
+            padding: 12px 20px;
             border-radius: 25px;
+            font-size: 13px;
         }
+
+        .chapter-nav-button:hover {
+            background: #bd91c8;
+            color: #100d14;
+        }
+
+        .chapter-nav-button.disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 70px;
+            border-top: 1px solid rgba(189,145,200,0.2);
+            color: #95869a;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* MOBILE */
 
         @media (max-width: 600px) {
-            .reading-container {
-                margin: 30px 15px;
-                padding: 25px;
+
+            .site-header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .site-header a {
+                margin-left: 12px;
+                font-size: 12px;
+            }
+
+            .reader {
+                margin: 40px auto;
+                padding: 0 22px;
+            }
+
+            .chapter-header h1 {
+                font-size: 30px;
+            }
+
+            .story-text {
+                font-size: 17px;
+                line-height: 1.9;
+            }
+
+            .chapter-navigation {
+                gap: 10px;
+            }
+
+            .chapter-nav-button {
+                padding: 10px 13px;
+                font-size: 11px;
             }
         }
+
     </style>
 </head>
 
 <body>
 
-    <header class="reading-header">
-        <a href="index.html">← THE QUILLORA</a>
-        <span>MY READING ROOM</span>
-    </header>
+    <!-- HEADER -->
 
-    <main class="reading-container">
+    <header class="site-header">
 
-        <h1 class="book-title">UnFading Love</h1>
-
-        <p class="author-name">BY CYRA RHYS</p>
-
-        <h2 class="chapter-heading">Chapter One</h2>
-
-        <div class="chapter-content">
-            <p>Your story begins here...</p>
+        <div class="logo">
+            The Quillora
         </div>
 
-        <div class="reading-controls">
-            <button disabled>Previous Chapter</button>
-            <button>Next Chapter →</button>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html">Library</a>
+        </nav>
+
+    </header>
+
+
+    <!-- READING PROGRESS -->
+
+    <div class="reading-progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+
+    <main class="reader">
+
+
+        <!-- CHAPTER HEADER -->
+
+        <section class="chapter-header">
+
+            <p class="chapter-label">
+                UNFADING LOVE
+            </p>
+
+            <p class="chapter-number-reader">
+                CHAPTER 01
+            </p>
+
+            <h1>
+                First Chat
+            </h1>
+
+            <p class="chapter-author">
+                Areena's POV
+            </p>
+
+            <p class="chapter-date">
+                August 09, 2015 – August 10, 2015
+            </p>
+
+        </section>
+
+
+        <!-- READER CONTROLS -->
+
+        <div class="reader-controls">
+
+            <button onclick="changeFontSize(-1)">A−</button>
+
+            <span>Text Size</span>
+
+            <button onclick="changeFontSize(1)">A+</button>
+
+        </div>
+
+
+        <!-- STORY -->
+
+        <article class="story-text" id="storyText">
+
+            <p>
+                Your story begins here...
+            </p>
+
+        </article>
+
+
+        <!-- CHAPTER NAVIGATION -->
+
+        <div class="chapter-navigation">
+
+            <a href="index.html" class="chapter-nav-button">
+                ← Back to Library
+            </a>
+
+            <a href="#" class="chapter-nav-button disabled">
+                Next Chapter →
+            </a>
+
         </div>
 
     </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 The Quillora</p>
+
+        <p>UnFading Love by CYRA RHYS</p>
+
+    </footer>
+
+
+    <!-- READER FUNCTIONS -->
+
+    <script>
+
+        function changeFontSize(change) {
+
+            const story = document.getElementById("storyText");
+
+            const currentSize = parseFloat(
+                window.getComputedStyle(story).fontSize
+            );
+
+            const newSize = currentSize + change;
+
+            if (newSize >= 15 && newSize <= 24) {
+                story.style.fontSize = newSize + "px";
+            }
+
+        }
+
+
+        window.addEventListener("scroll", function () {
+
+            const scrollTop = window.scrollY;
+
+            const scrollHeight =
+                document.documentElement.scrollHeight -
+                document.documentElement.clientHeight;
+
+            const progress =
+                scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+            document.getElementById("progressBar").style.width =
+                progress + "%";
+
+        });
+
+    </script>
 
 </body>
 </html>
